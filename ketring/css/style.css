@@ -1,0 +1,180 @@
+/* Dapur Nusantara Catering — Custom Styles & Micro-interactions */
+
+:root {
+  --maroon: #7C2D12;
+  --maroon-deep: #991B1B;
+  --amber: #D97706;
+  --gold: #F59E0B;
+  --cream: #FAF7F2;
+  --cream-warm: #FFFBEB;
+  --ink: #1C1917;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--cream);
+  color: var(--ink);
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--cream);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .font-editorial {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* Subtle Nusantara geometric weave pattern for hero & accent panels */
+.bg-nusantara-pattern {
+  background-color: #FAF7F2;
+  background-image:
+    radial-gradient(rgba(124, 45, 18, 0.055) 1.25px, transparent 1.25px),
+    radial-gradient(rgba(217, 119, 6, 0.055) 1.25px, #FAF7F2 1.25px);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+.bg-maroon-pattern {
+  background-color: #7C2D12;
+  background-image:
+    radial-gradient(rgba(245, 158, 11, 0.14) 1px, transparent 1px),
+    radial-gradient(rgba(255, 251, 235, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
+
+/* Sticky Glassmorphic Navbar */
+.glass-nav {
+  background: rgba(250, 247, 242, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(124, 45, 18, 0.1);
+}
+
+/* Menu Card Hover Elevation */
+.menu-card {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.28s ease;
+}
+
+.menu-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 35px -12px rgba(124, 45, 18, 0.14), 0 8px 14px -6px rgba(28, 25, 23, 0.05);
+  border-color: rgba(217, 119, 6, 0.45);
+}
+
+.menu-card .menu-card-img {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.menu-card:hover .menu-card-img {
+  transform: scale(1.05);
+}
+
+/* Badge pop animation */
+@keyframes badgePop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.28); }
+  100% { transform: scale(1); }
+}
+
+.badge-pop {
+  animation: badgePop 0.32s ease-out;
+}
+
+/* Slide-over drawer transitions */
+.drawer-panel {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.drawer-backdrop {
+  transition: opacity 0.28s ease;
+}
+
+/* Toast animations */
+@keyframes toastIn {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toastOut {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+}
+
+.toast-enter {
+  animation: toastIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.toast-exit {
+  animation: toastOut 0.22s ease forwards;
+}
+
+/* Custom subtle scrollbars */
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+  background: rgba(124, 45, 18, 0.05);
+  border-radius: 9999px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(124, 45, 18, 0.22);
+  border-radius: 9999px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(124, 45, 18, 0.38);
+}
+
+/* Hide number input arrows for clean steppers */
+input[type="number"].no-spinner::-webkit-inner-spin-button,
+input[type="number"].no-spinner::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"].no-spinner {
+  -moz-appearance: textfield;
+}
+
+/* Print styling for booking receipt */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #receiptModalContent,
+  #receiptModalContent * {
+    visibility: visible;
+  }
+  #receiptModalContent {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    box-shadow: none !important;
+    border: 1px solid #d6d3d1 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
